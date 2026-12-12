@@ -73,7 +73,7 @@ To track the $60^\circ\text{C}$ setpoint ($\Delta T_{ref} = 35^\circ\text{C}$), 
 ---
 
 ## Contributors
-* **Meshal Zaid Ali Asiri**
 * **Meshal Nasser Alsalem**
+* **Meshal Zaid Ali Asiri**
 * **Faisal Sultan Ali Asiri**
 
