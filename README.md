@@ -35,6 +35,13 @@ $$G(s) = \frac{\Delta T(s)}{P(s)} = \frac{R_{th}}{\tau s + 1} = \frac{2}{100s + 
 
 ---
 
+## Open-Loop Performance
+Applying a constant 10 W heater input produces a steady-state temperature rise of $\Delta T_{ss} = P \cdot R_{th} = 20^\circ\text{C}$, settling slowly at $45.00^\circ\text{C}$.
+
+![Figure 1: Open-Loop Temperature Response](opein%20loop.png)
+
+---
+
 ## Controller Design & Closed-Loop Equations
 To track the $60^\circ\text{C}$ setpoint ($\Delta T_{ref} = 35^\circ\text{C}$), unity negative feedback was applied using two control strategies:
 
@@ -44,7 +51,9 @@ To track the $60^\circ\text{C}$ setpoint ($\Delta T_{ref} = 35^\circ\text{C}$), 
 
 2. **Proportional-Integral (PI) Controller ($K_p = 12, K_i = 1$):**
    $$C_{PI}(s) = 12 + \frac{1}{s} = \frac{12s + 1}{s} \implies T_{cl,PI}(s) = \frac{24s + 2}{100s^2 + 25s + 2}$$
-   *The integral action forces the DC gain to $1$, eliminating steady-state error completely while maintaining asymptotic stability (closed-loop poles at $s = -0.1250 \pm 0.0661j$).*
+   *The integral action forces the DC gain to $1$, eliminating steady-state error completely while maintaining asymptotic stability.*
+
+![Figure 2: Closed-Loop P vs PI Comparison](cloce%20loop.png)
 
 ---
 
@@ -58,22 +67,26 @@ To track the $60^\circ\text{C}$ setpoint ($\Delta T_{ref} = 35^\circ\text{C}$), 
 | **Final Temperature** | $45.00^\circ\text{C}$ | $58.60^\circ\text{C}$ | **$60.00^\circ\text{C}$** |
 | **Steady-State Error ($e_{ss}$)** | $15.00^\circ\text{C}$ | $1.40^\circ\text{C}$ ($4.00\%$) | **$0.00^\circ\text{C}$ ($0.00\%$)** |
 
-### Key Conclusions
-* **Open-Loop:** Overdamped and sluggish, failing to reach the $60^\circ\text{C}$ setpoint ($15^\circ\text{C}$ shortfall).
-* **P Control:** Fast response with zero overshoot, but introduces a $4.00\%$ steady-state error ($58.60^\circ\text{C}$).
-* **PI Control:** Optimal choice for precision thermal regulation—achieves the exact $60.00^\circ\text{C}$ setpoint with zero steady-state error and verified stability.
+### Stability & Pole-Zero Analysis
+The open-loop pole is at $s = -0.0100$, and the closed-loop PI complex poles are at $s = -0.1250 \pm 0.0661j$. All poles reside strictly in the Left-Half Plane, verifying system stability.
+
+![Figure 3: Pole-Zero Map](pools.png)
 
 ---
 
 ## How to Run
-1. Clone this repository using: `git clone [https://github.com/MeshalAlsalem/Thermal-RC-System-Control.git](https://github.com/MeshalAlsalem/Thermal-RC-System-Control.git)`
+1. Clone this repository using: `git clone https://github.com/MeshalAlsalem/Thermal-RC-System-Control.git`
 2. Open **MATLAB** (requires the Control System Toolbox).
 3. Run `thermal_control.m` to compute time-domain step metrics, verify pole stability, and generate all three response plots.
 
 ---
 
 ## Contributors
-* **Meshal Nasser Alsalem**
 * **Meshal Zaid Ali Asiri**
+* **Meshal Nasser Alsalem**
 * **Faisal Sultan Ali Asiri**
 
+*Department of Computer Engineering — King Khalid University*
+```[cite: 20]
+
+احفظ الصور أولاً، ثم حدّث الـ `README` وصوّر لي الشاشة عشان نشوف الرسومات وهي مفتوحة في الواجهة!
