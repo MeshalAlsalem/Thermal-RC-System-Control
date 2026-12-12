@@ -89,4 +89,3 @@ The open-loop pole is at $s = -0.0100$, and the closed-loop PI complex poles are
 *Department of Computer Engineering — King Khalid University*
 ```[cite: 20]
 
-احفظ الصور أولاً، ثم حدّث الـ `README` وصوّر لي الشاشة عشان نشوف الرسومات وهي مفتوحة في الواجهة!
